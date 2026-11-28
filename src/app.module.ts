@@ -7,6 +7,11 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { OrganizationsModule } from './organizations/organizations.module';
+import { AuthModule } from './auth/auth.module';
+import { LostReportsModule } from './lost-reports/lost-reports.module';
+import { FoundItemsModule } from './found-items/found-items.module';
+import { ClaimsModule } from './claims/claims.module';
+import { ReturnsModule } from './returns/returns.module';
 
 @Module({
   imports: [
@@ -17,31 +22,25 @@ import { OrganizationsModule } from './organizations/organizations.module';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => {
-        console.log('DB HOST:', configService.get('DB_HOST'));
-        console.log('DB PORT:', configService.get('DB_PORT'));
-        console.log('DB USER:', configService.get('DB_USERNAME'));
-        console.log('DB NAME:', configService.get('DB_DATABASE'));
-        console.log(
-          'DB PASSWORD LENGTH:',
-          configService.get<string>('DB_PASSWORD')?.length,
-        );
-
-        return {
-          type: 'mysql' as const,
-          host: configService.get<string>('DB_HOST'),
-          port: Number(configService.get<string>('DB_PORT')),
-          username: configService.get<string>('DB_USERNAME'),
-          password: configService.get<string>('DB_PASSWORD'),
-          database: configService.get<string>('DB_DATABASE'),
-          autoLoadEntities: true,
-          synchronize: true,
-        };
-      },
+      useFactory: (configService: ConfigService) => ({
+        type: 'mysql' as const,
+        host: configService.get<string>('DB_HOST'),
+        port: Number(configService.get<string>('DB_PORT')),
+        username: configService.get<string>('DB_USERNAME'),
+        password: configService.get<string>('DB_PASSWORD'),
+        database: configService.get<string>('DB_DATABASE'),
+        autoLoadEntities: true,
+        synchronize: true,
+      }),
     }),
 
     UsersModule,
     OrganizationsModule,
+    AuthModule,
+    LostReportsModule,
+    FoundItemsModule,
+    ClaimsModule,
+    ReturnsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

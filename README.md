@@ -15,6 +15,7 @@ This project is developed as the final project for **ITEC 116 – Systems Integr
 - **ORM:** TypeORM
 - **Database:** MySQL / MariaDB
 - **Authentication:** JWT
+- **Password Hashing:** bcryptjs
 - **API Testing:** Postman
 - **Version Control:** Git and GitHub
 
@@ -29,13 +30,13 @@ This project is developed as the final project for **ITEC 116 – Systems Integr
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/BenjaminAntoniego/LostLink.git
 ```
 
-### 2. Navigate to the Backend Folder
+### 2. Navigate to the Project Folder
 
 ```bash
-cd LostLink/backend
+cd LostLink
 ```
 
 ### 3. Install Dependencies
@@ -46,7 +47,7 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the backend root directory.
+Create a `.env` file in the project root directory.
 
 Example configuration:
 
@@ -58,7 +59,7 @@ DB_PASSWORD=
 DB_DATABASE=lost_link
 ```
 
-Configure the values according to your local database setup.
+Configure the values according to your local database setup. Do not upload your actual `.env` file to GitHub.
 
 ### 5. Create the Database
 
@@ -70,7 +71,7 @@ CREATE DATABASE lost_link;
 
 ### 6. Run the Backend
 
-Development mode:
+Start the development server:
 
 ```bash
 npm run start:dev
@@ -82,9 +83,21 @@ The backend runs at:
 http://localhost:3000
 ```
 
+## Backend Modules
+
+The backend is organized into the following modules:
+
+- **Authentication:** Handles user login, registration, and JWT authentication.
+- **Users:** Manages user accounts.
+- **Organizations:** Manages student organization records.
+- **Lost Reports:** Handles reports of lost items.
+- **Found Items:** Manages registered found items.
+- **Claims:** Handles claims submitted by users.
+- **Returns:** Records the return of claimed items.
+
 ## Development
 
-The backend is being developed using NestJS modules, controllers, services, TypeORM entities, and DTOs.
+The backend uses NestJS modules, controllers, services, TypeORM entities, and DTOs to organize the application.
 
 The database connection is configured through environment variables.
 
@@ -92,13 +105,13 @@ The database connection is configured through environment variables.
 
 - Environment variables are stored in `.env`.
 - `.env` files are excluded from Git tracking.
-- Passwords must be securely hashed before database storage.
-- JWT authentication will protect authorized endpoints.
+- Passwords are hashed using bcryptjs.
+- JWT authentication is used to protect authorized endpoints.
 - Input validation is applied to incoming requests.
 
 ## Project Status
 
-Backend development is ongoing. Authentication, CRUD modules, API endpoints, and testing will be implemented as development progresses.
+The backend modules and API implementation have been developed, and the project has successfully passed a build verification. API testing, documentation, and final project preparation remain part of the development process.
 
 ## License
 
